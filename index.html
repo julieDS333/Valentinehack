@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enemy Interrogation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle, #1a1a1a, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: monospace;
+      overflow: hidden;
+      transition: background 0.8s ease;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://i.imgur.com/8QfQ8zT.png");
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      animation: sparkleMove 25s linear infinite;
+    }
+
+    @keyframes sparkleMove {
+      from { background-position: 0 0; }
+      to { background-position: 1200px 1200px; }
+    }
+
+    .card {
+      background: #111;
+      color: #eee;
+      padding: 40px;
+      border-radius: 12px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      z-index: 1;
+      transition: background 0.8s ease, color 0.8s ease;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #denyBtn {
+      background: #444;
+      color: white;
+    }
+
+    #lawyerBtn {
+      background: #222;
+      color: #ccc;
+      position: absolute;
+    }
+
+    .alert {
+      color: #ff4f9a;
+      font-weight: bold;
+      margin-top: 15px;
+      min-height: 20px;
+    }
+
+    .gif {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<div class="card" id="card">
+  <h1>ENEMY IDENTIFICATION REQUIRED</h1>
+  <p id="text">
+    You are suspected of being my valentine.<br>
+    This makes no sense. We've been seeing each other as long as Ted & the coat check girl.
+  </p>
+
+  <button id="denyBtn">I am NOT your valentine</button>
+  <button id="lawyerBtn">LAWYER</button>
+
+  <div class="alert" id="alert"></div>
+
+  <div class="gif" id="gif">
+    <iframe 
+      src="https://tenor.com/embed/13950940"
+      width="260" height="260"
+      frameborder="0" allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<script>
+  const denyBtn = document.getElementById("denyBtn");
+  const lawyerBtn = document.getElementById("lawyerBtn");
+  const alertText = document.getElementById("alert");
+  const sparkles = document.getElementById("sparkles");
+  const card = document.getElementById("card");
+  const gif = document.getElementById("gif");
+  const body = document.body;
+
+  let lies = 0;
+
+  const messages = [
+    "LIE DETECTED",
+    "We’ve known each other for like… a second. Be serious.",
+    "Suspicious denial behavior noted.",
+    "Romantic intent detected despite minimal time investment.",
+    "Okay yeah no this is not working."
+  ];
+
+  denyBtn.addEventListener("click", () => {
+    alertText.textContent = messages[lies] || "INTERROGATION FAILURE";
+
+    lies++;
+
+    sparkles.style.opacity = Math.min(lies * 0.2, 0.8);
+    body.style.background = `radial-gradient(circle, #ff9acb, #ff4f9a)`;
+    card.style.background = "#fff0f7";
+    card.style.color = "#a00050";
+
+    if (lies >= 5) {
+      denyBtn.style.display = "none";
+      lawyerBtn.style.display = "none";
+      alertText.textContent = "INTERROGATION FAILED 💖";
+      document.getElementById("text").textContent =
+        "Despite knowing each other for a very reasonable amount of time, you are clearly my valentine.";
+      gif.style.display = "block";
+    }
+  });
+
+  lawyerBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - lawyerBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - lawyerBtn.offsetHeight);
+    lawyerBtn.style.left = x + "px";
+    lawyerBtn.style.top = y + "px";
+  });
+</script>
+
+</body>
+</html>
